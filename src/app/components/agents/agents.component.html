@@ -1,0 +1,54 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>🛠️ Agents SAV</h1>
+      <p>{{ agents.length }} agent(s) disponible(s)</p>
+    </div>
+    <button class="btn btn-primary" (click)="openAdd()">+ Nouvel Agent</button>
+  </div>
+
+  <div class="alert" [class.alert-success]="messageType==='success'" [class.alert-error]="messageType==='error'" *ngIf="message">
+    {{ message }}
+  </div>
+
+  <!-- Formulaire -->
+  <div class="modal-overlay" *ngIf="showForm">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>{{ editMode ? 'Modifier' : 'Nouvel' }} Agent SAV</h3>
+        <button class="btn-close" (click)="showForm=false">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Nom complet *</label>
+        <input type="text" [(ngModel)]="selectedAgent.nom" placeholder="Ex: Mohamed Trabelsi" />
+      </div>
+      <div class="form-group">
+        <label>Compétence *</label>
+        <select [(ngModel)]="selectedAgent.competence">
+          <option value="">-- Choisir une compétence --</option>
+          <option *ngFor="let c of competences" [value]="c">{{ c }}</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" (click)="showForm=false">Annuler</button>
+        <button class="btn btn-primary" (click)="save()">{{ editMode ? 'Modifier' : 'Créer' }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grille d'agents -->
+  <div class="agents-grid">
+    <div class="agent-card" *ngFor="let a of agents">
+      <div class="agent-avatar">{{ a.nom.charAt(0).toUpperCase() }}</div>
+      <div class="agent-info">
+        <h3>{{ a.nom }}</h3>
+        <span class="competence-badge">{{ a.competence }}</span>
+      </div>
+      <div class="agent-actions">
+        <button class="btn btn-sm btn-warning" (click)="openEdit(a)">✏️</button>
+        <button class="btn btn-sm btn-danger" (click)="delete(a.id!)">🗑️</button>
+      </div>
+    </div>
+    <div *ngIf="agents.length === 0" class="empty-state">Aucun agent enregistré</div>
+  </div>
+</div>

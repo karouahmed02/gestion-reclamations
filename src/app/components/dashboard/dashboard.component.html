@@ -1,0 +1,90 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>📊 Tableau de bord</h1>
+    <p>Vue d'ensemble du système de réclamations</p>
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement...</div>
+
+  <div *ngIf="!loading">
+    <!-- Cartes statistiques -->
+    <div class="stats-grid">
+      <div class="stat-card stat-blue">
+        <div class="stat-icon">📋</div>
+        <div class="stat-info">
+          <h3>{{ rapport?.totalReclamations || 0 }}</h3>
+          <p>Total Réclamations</p>
+        </div>
+      </div>
+      <div class="stat-card stat-green">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+          <h3>{{ rapport?.reclamationsResolues || 0 }}</h3>
+          <p>Résolues</p>
+        </div>
+      </div>
+      <div class="stat-card stat-orange">
+        <div class="stat-icon">📈</div>
+        <div class="stat-info">
+          <h3>{{ rapport?.tauxResolution || 0 | number:'1.0-0' }}%</h3>
+          <p>Taux de résolution</p>
+        </div>
+      </div>
+      <div class="stat-card stat-purple">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-info">
+          <h3>{{ rapport?.moyenneNote || 0 | number:'1.1-1' }}/5</h3>
+          <p>Note moyenne</p>
+        </div>
+      </div>
+      <div class="stat-card stat-teal">
+        <div class="stat-icon">👥</div>
+        <div class="stat-info">
+          <h3>{{ totalClients }}</h3>
+          <p>Clients</p>
+        </div>
+      </div>
+      <div class="stat-card stat-red">
+        <div class="stat-icon">🛠️</div>
+        <div class="stat-info">
+          <h3>{{ totalAgents }}</h3>
+          <p>Agents SAV</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statuts -->
+    <div class="cards-row">
+      <div class="card">
+        <h2>Réclamations par statut</h2>
+        <div class="statut-list">
+          <div class="statut-item" *ngFor="let entry of getStatutEntries()">
+            <span class="statut-badge" [style.background]="statutColors[entry[0]]">
+              {{ statutLabels[entry[0]] }}
+            </span>
+            <div class="statut-bar-wrap">
+              <div class="statut-bar"
+                [style.width.%]="rapport && rapport.totalReclamations > 0 ? (entry[1] / rapport.totalReclamations * 100) : 0"
+                [style.background]="statutColors[entry[0]]">
+              </div>
+            </div>
+            <span class="statut-count">{{ entry[1] }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Satisfaction client</h2>
+        <div class="satisfaction-display">
+          <div class="big-note">{{ rapport?.moyenneNote || 0 | number:'1.1-1' }}</div>
+          <div class="stars">{{ getStars(rapport?.moyenneNote || 0) }}</div>
+          <p>sur 5 étoiles</p>
+          <div class="taux-circle">
+            <span>{{ rapport?.tauxResolution || 0 | number:'1.0-0' }}%</span>
+            <small>Taux résolution</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

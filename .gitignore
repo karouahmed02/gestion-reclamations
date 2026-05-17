@@ -1,0 +1,19 @@
+# Node modules
+node_modules/
+
+# Angular cache
+.angular/
+
+# Build output
+dist/
+
+# Environment files
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
