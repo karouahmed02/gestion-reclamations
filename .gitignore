@@ -1,18 +1,19 @@
-# Node modules
-node_modules/
+# Maven build output
+target/
 
-# Angular cache
-.angular/
+# Eclipse
+.metadata/
+.classpath
+.project
+.settings/
+bin/
 
-# Build output
-dist/
-
-# Environment files
-.env
-
-# IDE
-.vscode/
+# IntelliJ
 .idea/
+*.iml
+
+# Environment
+.env
 
 # OS
 Thumbs.db
